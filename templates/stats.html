@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Statistiques</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/stats.css') }}">
+</head>
+
+<body>
+
+     <nav>
+        <a href="/">Accueil</a>
+        <a href="/data">Données enregistrées</a>
+        <a href="/stats">Statistiques</a>
+    </nav>
+
+<h1>Statistiques des nouveau-nés</h1>
+
+    
+<div class="stats-container">
+    <p>Nombre total de nouveau-nés : {{ stats.total }}</p>
+    <p>Poids moyen : {{ stats.poids_moyen }}</p>
+    <p>Taille moyenne : {{ stats.taille_moyenne }}</p>
+
+    <p>Poids min : {{ stats.poids_min }}</p>
+    <p>Poids max : {{ stats.poids_max }}</p>
+
+    <p>Taille min : {{ stats.taille_min }}</p>
+    <p>Taille max : {{ stats.taille_max }}</p>
+</div>
+
+</body>
+</html>

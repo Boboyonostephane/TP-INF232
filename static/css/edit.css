@@ -1,0 +1,56 @@
+body{
+    font-family: Manrope, sans-serif;
+    background-image: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('../images/brian-wangenheim-QBkia_JHWbQ-unsplash.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+form{
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+	width: 400px;
+    margin: 80px auto;
+}
+
+button{
+    background-color: #4CAF50;
+	color: white;
+	padding: 10px 20px;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+}
+
+button:hover{
+    background-color: #45a049;
+}
+
+h1{
+	border: 2px solid #4CAF50;
+	box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+	padding: 20px;
+	border-radius: 10px;
+	background-color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    width: 50%;
+    margin: 20px auto;
+}
+
+
+a{
+	text-decoration: none;
+	color: black;
+	display: inline-block;
+	margin-top: 20px;
+	border: 2px solid #4CAF50;
+	box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+	padding: 10px 20px;
+	border-radius: 5px;
+	background-color: #4CAF50;
+}
+a:hover{
+	background-color: #45a049;
+	color: white;
+}

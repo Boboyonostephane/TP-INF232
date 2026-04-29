@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Liste des bébés enregistrés</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/data.css') }}">
+
+</head>
+
+<body>
+
+	<nav>
+        <a href="/">Accueil</a>
+        <a href="/data">Données enregistrées</a>
+		 <a href="/stats">Statistiques</a>
+    </nav>
+
+	<h1>Liste des bébés enregistrés</h1>
+	<p>Voici la liste de tous les bébés dont les données ont été enregistrées dans notre application. Vous pouvez consulter leurs poids et tailles, et même modifier ces informations si nécessaire.</p>
+<table>
+	<tr>
+		<th>ID</th>
+		<th>Poids (kg)</th>
+		<th>Taille (cm)</th>
+		<th>Actions</th>
+	</tr>
+
+
+	{%for row in data%}
+
+	<tr>
+		<td>{{row[0]}}</td>
+		<td>{{row[1]}}</td>
+		<td>{{row[2]}}</td>
+		<td>
+    			<a href="/edit/{{ row[0] }}">Modifier</a><br>
+				<a href="/delete/{{ row[0] }}" onclick="return confirm('Supprimer ?')" class="btn btn-danger">Supprimer</a>
+		</td>
+	</tr>
+	{% endfor %}
+</table>
+</body>
+
+</html>

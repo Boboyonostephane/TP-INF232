@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Application de collecte de données en ligne</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav>
+        <a href="/">Accueil</a>
+        <a href="/data">Données enregistrées</a>
+        <a href="/stats">Statistiques</a>
+    </nav>
+    
+    <h1>Bienvenue dans notre application de collecte de données sur les nouveaux-nés</h1>
+        <p>Cette application vous permet de saisir et de suivre les données de poids et de taille des bébés dès leur naissance. Vous pouvez facilement enregistrer les informations de votre bébé, les consulter à tout moment et même les modifier si nécessaire.</p>  
+        <p>Notre objectif est de fournir une plateforme conviviale pour les parents et les professionnels de la santé afin de suivre la croissance des bébés et d'assurer leur bien-être.</p>
+
+    <h2>Ajoutez un nouveau-né:</h2>
+    <p>Remplissez le formulaire ci-dessous et soumettez-le pour enregistrer les données <span class="gras">(poids et taille)</span> d'un nouveau-né :</p>
+        
+    <form action = "/submit" method = "POST">
+        <label for="Poids"> Poids (kg): </label>
+        <input type = "number" name = "Poids" id = "Poids" step = "0.01" placeholder="Ex: 3.5" required><br>
+        <label for="Taille"> Taille (cm): </label>
+        <input type = "number" name = "Taille" id = "Taille" step = "0.1" placeholder="Ex: 50.0" required><br>
+        <input type = "submit" value = "Enregistrer" class = "submit-btn">
+    </form>
+
+</body>
+</html>
