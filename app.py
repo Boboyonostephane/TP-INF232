@@ -1,18 +1,26 @@
 from flask import Flask, render_template, request, redirect
-import mysql.connector
-
+import sqlite3
+import os
 
 
 app = Flask(__name__)
 
-db = mysql.connector.connect(
-	host = "localhost",
-	user = "flaskuser",
-	password = "1234",
-	database = "Hopital"
-	)
 
+
+db_path = '/data/database.db' if os.getenv('RENDER') else 'database.db'
+
+db = sqlite3.connect(db_path, check_same_thread=False)
 cursor = db.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Nouveau_ne (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Poids REAL,
+    Taille REAL
+)
+""")
+db.commit()
+
 @app.route('/')
 def index():
 	return render_template("index.html")
@@ -32,7 +40,7 @@ def submit():
     if poids <= 0 or taille <= 0:
         return "Les valeurs doivent être positives!"
 
-    sql = 'INSERT INTO Nouveau_ne(Poids, Taille) VALUES(%s, %s)'
+    sql = 'INSERT INTO Nouveau_ne(Poids, Taille) VALUES(?, ?)'
     cursor.execute(sql, (poids, taille))
     db.commit()
 
@@ -47,7 +55,7 @@ def data():
 @app.route('/edit/<int:id>')
 def edit(id):
 
-    cursor.execute("SELECT * FROM Nouveau_ne WHERE id = %s", (id,))
+    cursor.execute("SELECT * FROM Nouveau_ne WHERE id = ?", (id,))
     baby = cursor.fetchone()
 
     if baby is None:
@@ -57,9 +65,23 @@ def edit(id):
 
 @app.route('/update/<int:id>', methods=['POST'])
 def update(id):
-    poids = request.form['Poids']
-    taille = request.form['Taille']
-    cursor.execute("UPDATE Nouveau_ne SET Poids = %s, Taille = %s WHERE id = %s", (poids, taille, id))
+
+    if not request.form['Poids'] or not request.form['Taille']:
+        return "Tous les champs sont obligatoires"
+
+    try:
+        poids = float(request.form['Poids'])
+        taille = float(request.form['Taille'])
+    except ValueError:
+        return "Valeurs invalides"
+
+    if poids <= 0 or taille <= 0:
+        return "Les valeurs doivent être positives!"
+
+    cursor.execute(
+        "UPDATE Nouveau_ne SET Poids = ?, Taille = ? WHERE id = ?",
+        (poids, taille, id)
+    )
 
     db.commit()
 
@@ -68,13 +90,13 @@ def update(id):
 @app.route('/delete/<int:id>')
 def delete(id):
 
-    cursor.execute("SELECT * FROM Nouveau_ne WHERE id = %s", (id,))
+    cursor.execute("SELECT * FROM Nouveau_ne WHERE id = ?", (id,))
     baby = cursor.fetchone()
 
     if baby is None:
         return "Bébé introuvable"
 
-    cursor.execute("DELETE FROM Nouveau_ne WHERE id = %s", (id,))
+    cursor.execute("DELETE FROM Nouveau_ne WHERE id = ?", (id,))
     db.commit()
 
     return redirect('/data')
